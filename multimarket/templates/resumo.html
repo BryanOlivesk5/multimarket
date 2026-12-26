@@ -1,0 +1,12 @@
+{% macro valores(resumo) %}
+<div class="valores-resumo">
+  <div><span>{{ t("Subtotal") }}</span><span>{{ resumo.subtotal|reais }}</span></div>
+  {% if resumo.desconto_promocoes %}
+  <div class="desconto"><span>{{ t("Ofertas") }}</span><span>− {{ resumo.desconto_promocoes|reais }}</span></div>
+  {% endif %}
+  {% if resumo.cupom %}
+  <div class="desconto"><span>{{ t("Cupom") }} {{ resumo.cupom }}</span><span>− {{ resumo.desconto_cupom|reais }}</span></div>
+  {% endif %}
+  <div class="total"><span>{{ t("Total") }}</span><strong>{{ resumo.total|reais }}</strong></div>
+</div>
+{% endmacro %}

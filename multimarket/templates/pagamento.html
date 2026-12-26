@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% from 'icones.html' import icone %}
+{% from 'resumo.html' import valores %}
+{% block titulo %}{{ t("Pagamento") }} · {{ nome_forma|traduzir }}{% endblock %}
+{% block conteudo %}
+<section class="etapa">
+  <div class="etapa-icone">{{ icone('check' if pedido.status == 'pago' else 'pix' if pedido.forma_pagamento == 'pix' else 'dinheiro' if pedido.forma_pagamento == 'dinheiro' else 'cartao') }}</div>
+  <span class="sobretitulo">{{ t("PEDIDO") }} #{{ pedido.id }}</span>
+  {% if pedido.status == 'pago' %}
+    <h1>{{ t("Compra confirmada") }}</h1>
+    <p>{{ t("O pagamento de teste foi aprovado e a venda foi registrada.") }}</p>
+    <a class="finalizar" href="{{ url_for('baixar_comprovante', pedido_id=pedido.id) }}">{{ icone('recibo') }} {{ t("Baixar comprovante PDF") }}</a>
+  {% elif pedido.status == 'cancelado' %}
+    <h1>{{ t("Pedido cancelado") }}</h1>
+    <p>{{ t("Os itens foram devolvidos ao estoque.") }}</p>
+  {% else %}
+    <h1>{{ t("Pagamento") }} · {{ nome_forma|traduzir }}</h1>
+    <p>{{ t("Pedido aguardando confirmação de teste.") }}</p>
+    {% if pedido.modo == 'local' %}
+      {# O simulador não gera uma cobrança real. #}
+      <p class="aviso">{{ t("Simulação local de") }} {{ nome_forma|traduzir }}. {{ t("Nenhuma cobrança será realizada.") }}</p>
+      <form method="post" action="{{ url_for('simular', pedido_id=pedido.id) }}">
+        <button class="finalizar" type="submit">{{ icone('check') }} {{ t("Simular aprovação") }}</button>
+      </form>
+      <form method="post" action="{{ url_for('cancelar', pedido_id=pedido.id) }}"><button class="voltar" type="submit">{{ t("Cancelar pedido") }}</button></form>
+    {% else %}
+      {% if imagem %}<img class="qr" src="{{ imagem }}" alt='{{ t("QR Code Pix de teste") }}'><p class="codigo-pix">{{ pedido.pix_copia }}</p>{% endif %}
+      <form method="post" action="{{ url_for('consultar', pedido_id=pedido.id) }}">
+        <button class="finalizar" type="submit">{{ icone('atualizar') }} {{ t("Consultar status na API") }}</button>
+      </form>
+    {% endif %}
+  {% endif %}
+  <div class="linhas">
+    {% for item in pedido.itens %}<div><span>{{ item.quantidade }} × {{ item.nome|traduzir }}</span><b>{{ (item.preco * item.quantidade)|reais }}</b></div>{% endfor %}
+  </div>
+  {{ valores(pedido) }}
+  <a class="voltar" href="{{ url_for('inicio') }}" data-transicao-catalogo>{{ t("← Voltar ao catálogo") }}</a>
+  {% if pedido.status == 'pago' %}
+    <form class="encerrar-atendimento" method="post" action="{{ url_for('finalizar_atendimento', pedido_id=pedido.id) }}" data-transicao-saida>
+      <button class="iniciar-compras" type="submit">{{ t("Finalizar atendimento") }} {{ icone('seta') }}</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

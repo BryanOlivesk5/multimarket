@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% from 'icones.html' import icone %}
+{% from 'resumo.html' import valores %}
+{% block conteudo %}
+<div class="layout">
+  <section class="catalogo" aria-label='{{ t("Catálogo de produtos") }}'>
+    {# Abertura do caixa de autoatendimento. #}
+    <div class="banner">
+      <div>
+        <span class="sobretitulo">{{ t("AUTOATENDIMENTO") }}</span>
+        <h1>{% if session.get('cliente_nome') %}{{ session.get('cliente_nome') }}, {{ t("escolha seus produtos") }}{% else %}{{ t("Escolha seus produtos") }}{% endif %}</h1>
+        <p>{{ t("Explore o catálogo e adicione itens ao carrinho.") }}</p>
+      </div>
+      <a class="banner-desenho" href="{{ url_for('boas_vindas') }}" data-transicao-volta aria-label='{{ t("Voltar às boas-vindas") }}' title='{{ t("Voltar às boas-vindas") }}'><img class="banner-simbolo" src="{{ url_for('static', filename='marca.svg') }}" alt=""></a>
+    </div>
+    {# A rota inicial recebe o termo da pesquisa por GET. #}
+    <form class="busca" method="get" action="{{ url_for('inicio') }}">
+      {{ icone('busca') }}
+      <input name="q" value="{{ busca }}" placeholder='{{ t("Pesquisar produto, categoria ou código...") }}' aria-label='{{ t("Pesquisar produtos") }}'>
+      <button class="botao-busca" type="submit">{{ t("Buscar") }}</button>
+      {% if busca %}<a class="limpar" href="{{ url_for('inicio') }}">{{ t("Limpar") }}</a>{% endif %}
+    </form>
+    <div class="secao-titulo"><h2>{{ t("Produtos") }}</h2><span>{{ produtos|length }} {{ t("no catálogo") }}</span></div>
+    <div class="grade">
+      {# Cada cartão apresenta os dados armazenados no SQLite. #}
+      {% for produto in produtos %}
+      <article class="produto">
+        <div class="foto">
+          <img src="{{ url_for('static', filename='images/' ~ produto.imagem) }}" alt='{{ t("Foto ilustrativa de") }} {{ produto.nome|traduzir }}' loading="lazy">
+          {% if produto.percentual %}<span class="etiqueta-oferta" title="{{ produto.oferta|traduzir }}">−{{ produto.percentual }}%</span>{% endif %}
+        </div>
+        <div class="produto-info">
+          <span class="categoria">{{ produto.categoria|traduzir }}</span>
+          <h3>{{ produto.nome|traduzir }}</h3>
+          <p class="descricao">{{ produto.descricao|traduzir }}</p>
+          <div class="produto-dados"><span>{{ produto.unidade|traduzir }}</span><span>{{ produto.estoque }} {{ t("em estoque") }}</span></div>
+          <div class="preco-produto">
+            {% if produto.percentual %}<del>{{ produto.preco|reais }}</del>{% endif %}
+            <strong class="preco">{{ produto.preco_oferta|reais }}</strong>
+          </div>
+          <form data-carrinho-form method="post" action="{{ url_for('adicionar', produto_id=produto.id) }}">
+            <input type="hidden" name="q" value="{{ busca }}">
+            <button class="adicionar" type="submit" {% if produto.estoque == 0 %}disabled{% endif %}>
+              {{ icone('mais') }} {{ t('Esgotado' if produto.estoque == 0 else 'Adicionar') }}
+            </button>
+          </form>
+        </div>
+      </article>
+      {% else %}
+      <p class="vazio">{{ t("Nenhum produto encontrado. Tente outra busca.") }}</p>
+      {% endfor %}
+    </div>
+  </section>
+  {% include 'carrinho.html' %}
+  <div id="carrinho-status" class="carrinho-status" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+{% endblock %}

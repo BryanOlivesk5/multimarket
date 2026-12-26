@@ -1,0 +1,55 @@
+{% from 'icones.html' import icone %}
+{% from 'resumo.html' import valores %}
+  <aside class="carrinho" id="carrinho" aria-label='{{ t("Carrinho de compras") }}'>
+    <div class="carrinho-topo">
+      <span class="carrinho-icone">{{ icone('carrinho') }}</span>
+      <div><h2>{{ t("Seu carrinho") }}</h2><p>{{ quantidade }} {{ t('item' if quantidade == 1 else 'itens') }}</p></div>
+    </div>
+    <div class="lista-carrinho">
+      {# Os formulários atualizam as quantidades na sessão. #}
+      {% for item in itens %}
+      <div class="item-carrinho">
+        <img src="{{ url_for('static', filename='images/' ~ item.imagem) }}" alt="">
+        <div class="item-info">
+          <strong>{{ item.nome|traduzir }}</strong><span>{{ item.subtotal|reais }}</span>
+          <div class="quantidade">
+            <form data-carrinho-form method="post" action="{{ url_for('alterar', produto_id=item.id, acao='menos') }}"><button aria-label='{{ t("Diminuir") }} {{ item.nome|traduzir }}'>−</button></form>
+            <b>{{ item.quantidade }}</b>
+            <form data-carrinho-form method="post" action="{{ url_for('adicionar', produto_id=item.id) }}">
+              <input type="hidden" name="voltar_carrinho" value="1">
+              <button aria-label='{{ t("Adicionar") }} {{ item.nome|traduzir }}' {% if item.quantidade >= item.estoque %}disabled{% endif %}>+</button>
+            </form>
+          </div>
+          <form data-carrinho-form class="editar-quantidade" method="post" action="{{ url_for('quantidade_item', produto_id=item.id) }}">
+            <label for="qtd-{{ item.id }}">{{ t("Qtd.") }}</label>
+            <input id="qtd-{{ item.id }}" name="quantidade" type="number" min="0" max="{{ item.estoque }}" value="{{ item.quantidade }}" required>
+            <button type="submit" aria-label='{{ t("Atualizar quantidade de") }} {{ item.nome|traduzir }}'>{{ t("Salvar") }}</button>
+          </form>
+        </div>
+        <form data-carrinho-form method="post" action="{{ url_for('alterar', produto_id=item.id, acao='remover') }}"><button class="remover" aria-label='{{ t("Remover") }} {{ item.nome|traduzir }}'>×</button></form>
+      </div>
+      {% else %}
+      <div class="carrinho-vazio"><span>{{ icone('carrinho') }}</span><strong>{{ t("Seu carrinho está vazio") }}</strong><p>{{ t("Adicione um produto para começar.") }}</p></div>
+      {% endfor %}
+    </div>
+    <div class="resumo">
+      {% if itens %}
+        {% if resumo.cupom %}
+        <form data-carrinho-form class="cupom-aplicado" method="post" action="{{ url_for('remover_cupom') }}">
+          <span>{{ t("Cupom") }} {{ resumo.cupom }} {{ t("aplicado") }}</span><button type="submit">{{ t("Remover") }}</button>
+        </form>
+        {% else %}
+        <form data-carrinho-form class="cupom-form" method="post" action="{{ url_for('aplicar_cupom') }}">
+          <label for="cupom">{{ t("Cupom de desconto") }}</label>
+          <div><input id="cupom" name="cupom" placeholder='{{ t("Ex. MULTI10") }}' required><button type="submit">{{ t("Aplicar") }}</button></div>
+        </form>
+        {% endif %}
+      {% endif %}
+      {{ valores(resumo) }}
+      {% if itens %}
+      <a class="finalizar" href="{{ url_for('finalizar') }}">{{ icone('recibo') }} {{ t("Finalizar compra") }} {{ icone('seta') }}</a>
+      {% else %}
+      <button class="finalizar" disabled>{{ icone('recibo') }} {{ t("Finalizar compra") }} {{ icone('seta') }}</button>
+      {% endif %}
+    </div>
+  </aside>

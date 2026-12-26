@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% from 'icones.html' import icone %}
+{% from 'resumo.html' import valores %}
+{% block titulo %}{{ t("Confirmar compra") }}{% endblock %}
+{% block conteudo %}
+<section class="etapa">
+  {# Confirma a intenção antes de criar o pedido. #}
+  <div class="etapa-icone">{{ icone('recibo') }}</div>
+  <span class="sobretitulo">{{ t("PAGAMENTO") }}</span>
+  <h1>{{ t("Pagamento da compra") }}</h1>
+  <p>{{ t("Deseja finalizar a compra? Confira os itens e escolha como deseja pagar.") }}</p>
+  <div class="linhas">
+    {% for item in itens %}<div><span>{{ item.quantidade }} × {{ item.nome|traduzir }}</span><b>{{ item.subtotal|reais }}</b></div>{% endfor %}
+  </div>
+  {{ valores(resumo) }}
+  <form method="post" action="{{ url_for('criar_pedido') }}">
+    {# A escolha acompanha o pedido até a tela de pagamento. #}
+    <fieldset class="formas-pagamento">
+      <legend>{{ t("Forma de pagamento") }}</legend>
+      {% for valor, nome in formas.items() %}
+      <label class="forma-opcao">
+        <input type="radio" name="forma_pagamento" value="{{ valor }}" {% if loop.first %}checked{% endif %}>
+        {{ icone('pix' if valor == 'pix' else 'dinheiro' if valor == 'dinheiro' else 'cartao') }}
+        <span>{{ nome|traduzir }}</span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    <p class="nota-pagamento">{{ t("Cartão e dinheiro são simulados neste projeto.") }}</p>
+    <button class="finalizar" type="submit">{{ icone('seta') }} {{ t("Confirmar e continuar") }}</button>
+  </form>
+  <a class="voltar" href="{{ url_for('inicio') }}" data-transicao-catalogo>{{ t("← Voltar ao carrinho") }}</a>
+</section>
+{% endblock %}

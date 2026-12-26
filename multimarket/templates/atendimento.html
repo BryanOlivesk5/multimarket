@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ t("Atendimento") }}{% endblock %}
+{% block conteudo %}
+<section class="pagina-atendimento">
+  {% include 'form_atendimento.html' %}
+  <a class="voltar" href="{{ url_for('boas_vindas') }}">{{ t("Voltar ao início") }}</a>
+</section>
+{% endblock %}

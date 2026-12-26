@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% from 'icones.html' import icone %}
+{% block titulo %}{{ t("Boas-vindas") }}{% endblock %}
+{% block conteudo %}
+<section class="boas-vindas" aria-labelledby="titulo-boas-vindas">
+  <div class="boas-vindas-conteudo">
+    <span class="etiqueta-boas-vindas">{{ icone('carrinho') }} {{ t("Autoatendimento") }}</span>
+    <h1 id="titulo-boas-vindas">{{ t("Bem-vindo ao") }} <span>Multimarket</span></h1>
+    <p class="frase-boas-vindas">{{ t("O seu caixa virtual") }}</p>
+    <p>{{ t("Olá! Que bom ter você aqui. Vamos começar suas compras?") }}</p>
+    <form class="form-entrada" method="post" action="{{ url_for('boas_vindas') }}" data-transicao-catalogo>
+      <label for="nome-cliente">{{ t("Como podemos chamar você?") }} <small>{{ t("Opcional") }}</small></label>
+      <input id="nome-cliente" name="nome" maxlength="60" autocomplete="given-name" placeholder='{{ t("Seu primeiro nome") }}'>
+      <button class="iniciar-compras" type="submit">{{ t("Começar compras") }} {{ icone('seta') }}</button>
+    </form>
+    <p class="dica-entrada">{{ icone('suporte') }} {{ t("Precisa de ajuda? Use o atendimento no topo da página.") }}</p>
+  </div>
+  <figure class="boas-vindas-foto" data-fotos-compras aria-label='{{ t("Pessoas fazendo compras") }}'>
+    <img class="foto-ativa" src="{{ url_for('static', filename='images/boas-vindas.jpg') }}" alt='{{ t("Mulher sorrindo com um carrinho de compras em uma loja") }}'>
+    <img src="{{ url_for('static', filename='images/compras-2.jpg') }}" alt='{{ t("Cliente sorrindo com um carrinho cheio de compras") }}' aria-hidden="true">
+    <img src="{{ url_for('static', filename='images/compras-3.jpg') }}" alt='{{ t("Homem sorrindo enquanto faz compras em uma loja") }}' aria-hidden="true">
+  </figure>
+</section>
+<section class="como-funciona" id="como-funciona" aria-labelledby="titulo-como-funciona">
+  <div class="sobre-intro">
+    <span class="etiqueta-boas-vindas">{{ icone('carrinho') }} {{ t("Guia de compras") }}</span>
+    <h2 id="titulo-como-funciona">{{ t("Como funciona") }}</h2>
+    <p>{{ t("Veja como fazer suas compras no caixa virtual em quatro etapas.") }}</p>
+  </div>
+  <div class="etapas-compras">
+    <article>
+      <div class="etapa-ilustracao">{{ icone('etapa-produtos') }}</div>
+      <span class="sobre-numero">01</span>
+      <h3>{{ t("Escolha os produtos") }}</h3>
+      <p>{{ t("Explore o catálogo, confira os preços e adicione seus produtos favoritos.") }}</p>
+    </article>
+    <article>
+      <div class="etapa-ilustracao">{{ icone('carrinho') }}</div>
+      <span class="sobre-numero">02</span>
+      <h3>{{ t("Revise o carrinho") }}</h3>
+      <p>{{ t("Ajuste as quantidades, aplique um cupom e confira o total.") }}</p>
+    </article>
+    <article>
+      <div class="etapa-ilustracao">{{ icone('etapa-pagamento') }}</div>
+      <span class="sobre-numero">03</span>
+      <h3>{{ t("Escolha o pagamento") }}</h3>
+      <p>{{ t("Selecione Pix, crédito, débito ou dinheiro e confirme a compra de teste.") }}</p>
+    </article>
+    <article>
+      <div class="etapa-ilustracao">{{ icone('etapa-comprovante') }}</div>
+      <span class="sobre-numero">04</span>
+      <h3>{{ t("Receba o comprovante") }}</h3>
+      <p>{{ t("Após a aprovação, baixe o PDF e finalize o atendimento quando quiser.") }}</p>
+    </article>
+  </div>
+</section>
+<section class="sobre-nos" id="sobre-nos" aria-labelledby="titulo-sobre" tabindex="-1">
+  <div class="sobre-intro">
+    <span class="etiqueta-boas-vindas">{{ icone('informacao') }} {{ t("Sobre nós") }}</span>
+    <h2 id="titulo-sobre">{{ t("Conheça o Multimarket") }}</h2>
+    <p>{{ t("Nosso caixa virtual foi criado para tornar suas compras simples, claras e fáceis de acompanhar.") }}</p>
+  </div>
+  <div class="sobre-cartoes">
+    <article>
+      <span class="sobre-numero">01</span>
+      <h3>{{ t("Reconhecimento nacional") }}</h3>
+      <p>{{ t("Somos o mercado mais bem avaliado do Brasil, com uma experiência de compras pensada para conquistar nossos clientes.") }}</p>
+    </article>
+    <article>
+      <span class="sobre-numero">02</span>
+      <h3>{{ t("Ofertas e variedade") }}</h3>
+      <p>{{ t("Encontre produtos para o dia a dia, ofertas especiais e preços claros em um catálogo fácil de explorar.") }}</p>
+    </article>
+    <article>
+      <span class="sobre-numero">03</span>
+      <h3>{{ t("Atendimento dedicado") }}</h3>
+      <p>{{ t("Valorizamos cada cliente com uma jornada simples, suporte acessível e comprovante digital ao concluir a compra.") }}</p>
+    </article>
+  </div>
+  <a class="voltar-abertura" href="#titulo-boas-vindas">{{ t("Voltar ao início") }}</a>
+</section>
+{% endblock %}

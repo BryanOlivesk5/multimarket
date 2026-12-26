@@ -1,0 +1,19 @@
+{% from 'icones.html' import icone %}
+<div class="atendimento-conteudo">
+  <span class="atendimento-icone">{{ icone('suporte') }}</span>
+  <h2 id="titulo-atendimento">{{ t("Atendimento") }}</h2>
+  <p>{{ t("Encontrou alguma dificuldade? Selecione o assunto para registrar uma solicitação de ajuda.") }}</p>
+  <form class="form-atendimento" method="post" action="{{ url_for('atendimento') }}" data-form-atendimento>
+    <label for="motivo-atendimento">{{ t("Em que podemos ajudar?") }}</label>
+    <select id="motivo-atendimento" name="motivo" required>
+      <option value="">{{ t("Selecione uma opção") }}</option>
+      <option value="Catalogo">{{ t("Catálogo de produtos") }}</option>
+      <option value="Carrinho">{{ t("Carrinho de compras") }}</option>
+      <option value="Pagamento">{{ t("Pagamento") }}</option>
+      <option value="Outra dificuldade">{{ t("Outra dificuldade") }}</option>
+    </select>
+    <button class="iniciar-compras" type="submit">{{ t("Solicitar atendimento") }}</button>
+    <p class="status-atendimento" role="status" aria-live="polite"></p>
+  </form>
+  <p class="nota-atendimento">{{ t("As solicitações são registradas localmente.") }}</p>
+</div>

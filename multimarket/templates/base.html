@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="{{ idioma_atual() }}">
+<head>
+  {# Configurações compartilhadas pelas páginas. #}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try { if ((localStorage.getItem("multimarket-tema") ?? localStorage.getItem("mercado-ponto-tema")) === "escuro") document.documentElement.classList.add("tema-escuro-inicial"); } catch {}</script>
+  <script>
+    try {
+      const destino = sessionStorage.getItem("multimarket-entrada-lateral");
+      if (destino === location.pathname + location.search) {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("entrada-lateral");
+        sessionStorage.removeItem("multimarket-entrada-lateral");
+      }
+      const volta = sessionStorage.getItem("multimarket-entrada-lateral-inversa");
+      if (volta === location.pathname + location.search) {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("entrada-lateral-inversa");
+        sessionStorage.removeItem("multimarket-entrada-lateral-inversa");
+      }
+    } catch {}
+  </script>
+  <title>{% block titulo %}{{ t("Caixa virtual") }}{% endblock %} · Multimarket</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='tema.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='carrinho.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='atendimento.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='transicoes.js') }}" defer></script>
+</head>
+<body data-erro-carrinho='{{ t("Não foi possível confirmar a atualização. Recarregue para conferir o carrinho.") }}' data-erro-atendimento='{{ t("Não foi possível registrar. Tente novamente.") }}'>
+  {% from 'icones.html' import icone %}
+  <header class="topo">
+    <a class="marca" href="{{ url_for('boas_vindas') }}" {% if request.endpoint == 'inicio' %}data-transicao-volta{% endif %} aria-label='{{ t("Multimarket, início") }}'>
+      <span class="marca-icone marca-simbolo"><img src="{{ url_for('static', filename='marca.svg') }}" alt=""></span>
+      <span><strong>Multimarket</strong><small>{{ t("Caixa virtual") }}</small></span>
+    </a>
+    <div class="topo-acoes">
+      <details class="idioma-menu">
+        <summary aria-label='{{ t("Idioma") }}' title='{{ t("Idioma") }}'>
+          <img src="{{ url_for('static', filename='br.svg' if idioma_atual() == 'pt-BR' else 'us.svg') }}" alt="">
+          <span>{{ 'PT' if idioma_atual() == 'pt-BR' else 'EN' }}</span><span aria-hidden="true">⌄</span>
+        </summary>
+        <form class="idioma-opcoes" method="get" action="{{ request.path }}">
+          {% if request.args.get('q') %}<input type="hidden" name="q" value="{{ request.args.get('q') }}">{% endif %}
+          <button name="lang" value="pt-BR" type="submit" aria-pressed="{{ 'true' if idioma_atual() == 'pt-BR' else 'false' }}"><img src="{{ url_for('static', filename='br.svg') }}" alt=""> Português (Brasil)</button>
+          <button name="lang" value="en-US" type="submit" aria-pressed="{{ 'true' if idioma_atual() == 'en-US' else 'false' }}"><img src="{{ url_for('static', filename='us.svg') }}" alt=""> English (United States)</button>
+        </form>
+      </details>
+      {# O botão mostra apenas o ícone do tema. #}
+      <button class="tema" id="tema" type="button" aria-label='{{ t("Usar tema escuro") }}' title='{{ t("Usar tema escuro") }}'>
+        <span data-tema-icone="lua">{{ icone('lua') }}</span>
+        <span data-tema-icone="sol" hidden>{{ icone('sol') }}</span>
+      </button>
+      <a class="tema sobre-botao" href="{{ url_for('boas_vindas', _anchor='sobre-nos') }}" aria-label='{{ t("Sobre nós") }}' title='{{ t("Sobre nós") }}'>{{ icone('informacao') }}</a>
+      <a class="tema suporte-botao" href="{{ url_for('atendimento') }}" data-abrir-atendimento aria-label='{{ t("Chamar atendimento") }}' title='{{ t("Chamar atendimento") }}'>{{ icone('suporte') }}</a>
+    </div>
+  </header>
+  <main class="pagina">
+    {% with mensagens = get_flashed_messages() %}
+      {% for mensagem in mensagens %}<p class="aviso" role="status">{{ t(mensagem) }}</p>{% endfor %}
+    {% endwith %}
+    {% block conteudo %}{% endblock %}
+  </main>
+  {% if request.endpoint != 'atendimento' %}
+  <dialog class="dialogo-atendimento" id="dialogo-atendimento" aria-labelledby="titulo-atendimento">
+    <button type="button" class="fechar-dialogo" data-fechar-atendimento aria-label='{{ t("Fechar atendimento") }}'>×</button>
+    {% include 'form_atendimento.html' %}
+  </dialog>
+  {% endif %}
+</body>
+</html>
