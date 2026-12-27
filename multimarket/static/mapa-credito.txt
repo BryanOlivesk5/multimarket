@@ -1,0 +1,1 @@
+Malha estadual baseada em dados públicos do IBGE, via https://github.com/henriquemalvar/br-geojson. Projeção e marcadores ilustrativos adaptados para o Multimarket.

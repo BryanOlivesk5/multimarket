@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <defs>
-    <linearGradient id="fundo" x2="1" y2="1">
-      <stop stop-color="#873e58"/>
-      <stop offset="1" stop-color="#411829"/>
-    </linearGradient>
-  </defs>
-  <rect width="48" height="48" rx="13" fill="url(#fundo)"/>
-  <path d="M15 18v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#efc27b" stroke-width="2.8" stroke-linecap="round"/>
-  <path d="M10 18h28l-2.5 21h-23z" fill="#fff1df"/>
-  <path d="M15 33V23l9 8 9-8v10" fill="none" stroke="#682c40" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Multimarket — M no carrinho</title>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="#702d43"/>
+  <path d="M10 17h5l8 27h25" fill="none" stroke="#f4c77f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 22h36l-5 17H23z" fill="#f4c77f" stroke="#f4c77f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M26 35v-9c0-1 .8-1.8 1.8-1.8.7 0 1.2.3 1.7 1l4.5 6 4.5-6c.5-.7 1-1 1.7-1 1 0 1.8.8 1.8 1.8v9h-3.5v-5.4L34 35l-4.5-5.4V35z" fill="#702d43"/>
+  <g fill="#f4c77f">
+    <circle cx="26" cy="50" r="3.7"/>
+    <circle cx="45" cy="50" r="3.7"/>
+  </g>
+  <g fill="#ffe7ba">
+    <circle cx="25.2" cy="49.2" r="1.2"/>
+    <circle cx="44.2" cy="49.2" r="1.2"/>
+  </g>
 </svg>

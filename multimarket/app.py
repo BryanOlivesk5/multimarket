@@ -122,7 +122,9 @@ def inicio():
     for produto in produtos:
         produto["preco_oferta"] = produto["preco"] - banco.desconto_percentual(produto["preco"], produto["percentual"])
     resumo = resumo_carrinho()
-    return render_template("index.html", produtos=produtos, busca=busca, resumo=resumo,
+    todos = banco.listar_produtos(app.config["DATABASE"]) if busca else produtos
+    categorias = sorted({produto["categoria"] for produto in todos})
+    return render_template("index.html", categorias=categorias, produtos=produtos, busca=busca, resumo=resumo,
                            itens=resumo["itens"], total=resumo["total"],
                            quantidade=sum(i["quantidade"] for i in resumo["itens"]))
 

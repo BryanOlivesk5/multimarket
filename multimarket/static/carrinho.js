@@ -37,6 +37,10 @@ if (statusCarrinho && window.fetch && window.FormData) {
       // Preserva o foco de teclado quando o controle ainda existe.
       const recuperarFoco = estavaNoCarrinho && antigo.contains(document.activeElement);
       antigo.replaceWith(novo);
+      if (!resultado.erro) {
+        novo.classList.add("carrinho-atualizado");
+        novo.addEventListener("animationend", () => novo.classList.remove("carrinho-atualizado"), { once: true });
+      }
       if (recuperarFoco) {
         const controle = Array.from(novo.querySelectorAll("form[data-carrinho-form]"))
           .find((form) => form.action === endereco)?.querySelector("input:not([type=hidden]), button:not([disabled])");

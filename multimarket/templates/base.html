@@ -50,8 +50,8 @@
         <span data-tema-icone="lua">{{ icone('lua') }}</span>
         <span data-tema-icone="sol" hidden>{{ icone('sol') }}</span>
       </button>
-      <a class="tema sobre-botao" href="{{ url_for('boas_vindas', _anchor='sobre-nos') }}" aria-label='{{ t("Sobre nós") }}' title='{{ t("Sobre nós") }}'>{{ icone('informacao') }}</a>
-      <a class="tema suporte-botao" href="{{ url_for('atendimento') }}" data-abrir-atendimento aria-label='{{ t("Chamar atendimento") }}' title='{{ t("Chamar atendimento") }}'>{{ icone('suporte') }}</a>
+      <a class="tema sobre-botao" href="{{ url_for('boas_vindas', _anchor='sobre-nos') }}" aria-label='{{ t("Sobre nós") }}' title='{{ t("Sobre nós") }}'><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.7 8 1.2 2.5-1.9 5-2.2 8-1.2v13c-3-1-5.5-.7-8 1.2-2.5-1.9-5-2.2-8-1.2zM12 7v12"/><path d="M7 9.5l2 .5m6 0 2-.5"/></svg></a>
+      <a class="tema suporte-botao" href="{{ url_for('atendimento') }}" data-abrir-atendimento aria-label='{{ t("Chamar atendimento") }}' title='{{ t("Chamar atendimento") }}'><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M20 16v1a3 3 0 0 1-3 3h-4"/><rect x="3" y="11" width="4" height="6" rx="1.8"/><rect x="17" y="11" width="4" height="6" rx="1.8"/><path d="M11 20h3"/></svg></a>
     </div>
   </header>
   <main class="pagina">

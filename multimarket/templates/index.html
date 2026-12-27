@@ -2,8 +2,11 @@
 {% from 'icones.html' import icone %}
 {% from 'resumo.html' import valores %}
 {% block conteudo %}
+  <a class="atalho-carrinho" href="#carrinho">
+    {{ icone('carrinho') }} <span>{{ t("Ver carrinho") }}</span>
+  </a>
 <div class="layout">
-  <section class="catalogo" aria-label='{{ t("Catálogo de produtos") }}'>
+  <section id="catalogo" class="catalogo" aria-label='{{ t("Catálogo de produtos") }}'>
     {# Abertura do caixa de autoatendimento. #}
     <div class="banner">
       <div>
@@ -13,6 +16,12 @@
       </div>
       <a class="banner-desenho" href="{{ url_for('boas_vindas') }}" data-transicao-volta aria-label='{{ t("Voltar às boas-vindas") }}' title='{{ t("Voltar às boas-vindas") }}'><img class="banner-simbolo" src="{{ url_for('static', filename='marca.svg') }}" alt=""></a>
     </div>
+    <nav class="categorias-catalogo" aria-label="{{ t('Catálogo de produtos') }}">
+      <a href="{{ url_for('inicio') }}" {% if not busca %}aria-current="page"{% endif %}>{{ t("Produtos") }}</a>
+      {% for categoria in categorias %}
+      <a href="{{ url_for('inicio', q=categoria|traduzir) }}" {% if busca == categoria or busca == categoria|traduzir %}aria-current="page"{% endif %}>{{ categoria|traduzir }}</a>
+      {% endfor %}
+    </nav>
     {# A rota inicial recebe o termo da pesquisa por GET. #}
     <form class="busca" method="get" action="{{ url_for('inicio') }}">
       {{ icone('busca') }}
@@ -52,6 +61,7 @@
     </div>
   </section>
   {% include 'carrinho.html' %}
+
   <div id="carrinho-status" class="carrinho-status" role="status" aria-live="polite" aria-atomic="true"></div>
 </div>
 {% endblock %}

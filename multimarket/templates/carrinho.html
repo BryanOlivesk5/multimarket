@@ -32,6 +32,7 @@
       <div class="carrinho-vazio"><span>{{ icone('carrinho') }}</span><strong>{{ t("Seu carrinho está vazio") }}</strong><p>{{ t("Adicione um produto para começar.") }}</p></div>
       {% endfor %}
     </div>
+    <a class="voltar-catalogo" href="#catalogo">{{ t("Voltar aos produtos") }}</a>
     <div class="resumo">
       {% if itens %}
         {% if resumo.cupom %}

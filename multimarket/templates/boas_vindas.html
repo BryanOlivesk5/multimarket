@@ -56,10 +56,19 @@
 </section>
 <section class="sobre-nos" id="sobre-nos" aria-labelledby="titulo-sobre" tabindex="-1">
   <div class="sobre-intro">
-    <span class="etiqueta-boas-vindas">{{ icone('informacao') }} {{ t("Sobre nós") }}</span>
+    <span class="etiqueta-boas-vindas"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.7 8 1.2 2.5-1.9 5-2.2 8-1.2v13c-3-1-5.5-.7-8 1.2-2.5-1.9-5-2.2-8-1.2zM12 7v12"/><path d="M7 9.5l2 .5m6 0 2-.5"/></svg> {{ t("Sobre nós") }}</span>
     <h2 id="titulo-sobre">{{ t("Conheça o Multimarket") }}</h2>
     <p>{{ t("Nosso caixa virtual foi criado para tornar suas compras simples, claras e fáceis de acompanhar.") }}</p>
   </div>
+  <figure class="mapa-cobertura">
+    <figcaption>
+      <span class="mapa-legenda"><i aria-hidden="true"></i>{{ t("Cobertura nacional") }}</span>
+      <strong>{{ t("26 estados e Distrito Federal") }}</strong>
+    </figcaption>
+    <img src="{{ url_for('static', filename='brasil-cobertura.svg') }}"
+         alt='{{ t("Mapa ilustrativo do Brasil com um ponto em cada estado e no Distrito Federal") }}'
+         width="570" height="510">
+  </figure>
   <div class="sobre-cartoes">
     <article>
       <span class="sobre-numero">01</span>

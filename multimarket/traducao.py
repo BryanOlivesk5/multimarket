@@ -185,3 +185,12 @@ def traduzir(texto, idioma):
             prefixo = texto[:-len(original)].rstrip()
             return EN.get(prefixo, prefixo) + " " + traducao
     return texto
+
+EN.update({
+    "Cobertura nacional": "Nationwide coverage",
+    "26 estados e Distrito Federal": "26 states and the Federal District",
+    "Mapa ilustrativo do Brasil com um ponto em cada estado e no Distrito Federal": "Illustrative map of Brazil with a dot in each state and the Federal District",
+    "Área de atuação ilustrativa do projeto": "Illustrative project coverage",
+})
+
+EN.update({"Ver carrinho": "View cart", "Voltar aos produtos": "Back to products"})
